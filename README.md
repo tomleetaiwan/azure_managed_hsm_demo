@@ -1,6 +1,6 @@
-# Azure Key Vault AES-256-GCM 示範
+# Azure Key Vault Managed HSM AES-256-GCM 示範
 
-本專案示範如何透過 Azure Key Vault / Managed HSM 的 Java SDK，使用 AES-256-GCM 演算法進行加解密。
+本專案示範如何透過 Azure Key Vault Managed HSM 的 [Azure Key Vault Key client library for Java](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/keyvault/azure-security-keyvault-keys/README.md)，使用 AES-256-GCM 演算法進行加解密，目前 Azure Key Vault 系例產品線中要到 Managed HSM 等級才提供 AES-256-GCM，其他等級僅提供 AES-256。
 
 ## 環境需求
 

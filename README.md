@@ -1,6 +1,6 @@
-# Azure Key Vault AES-256-GCM 示範
+# Azure Key Vault Managed HSM AES-256-GCM 示範
 
-本專案示範如何透過 Azure Key Vault / Managed HSM 的 Java SDK，使用 AES-256-GCM 演算法進行加解密。
+本專案示範如何透過 Azure Key Vault Managed HSM 的 [Azure Key Vault Key client library for Java](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/keyvault/azure-security-keyvault-keys/README.md)，使用 AES-256-GCM 演算法進行加解密，目前 Azure Key Vault 系例產品線中要到 Managed HSM 等級才提供 AES-256-GCM，其他等級僅提供 AES-256。
 
 ## 環境需求
 
@@ -18,7 +18,7 @@ $env:KEY_VAULT_URL = "https://<your-hsm-name>.managedhsm.azure.net/"
 
 $env:JAVA_HOME = "<path-to-jdk-21>"
 
-# 多租用戶環境下需指定租用戶，否則 DefaultAzureCredential 可能抓到錯誤的租用戶令牌，若 az login 沒有指定租戶 ID 就必須在環境變數內設定
+# 若開發者同時加入多個 Microsoft Entra ID 租戶，需要指明使用哪一個租用戶，否則 DefaultAzureCredential 可能抓到錯誤的租用戶令牌，若 az login 沒有指定租戶 ID 就必須在環境變數內設定
 
 $env:AZURE_TENANT_ID = "<your-tenant-id>"
 ```
@@ -27,6 +27,7 @@ $env:AZURE_TENANT_ID = "<your-tenant-id>"
 
 ```powershell
 az login --tenant <your-tenant-id>
+
 az account get-access-token   
 ```
 
@@ -38,7 +39,7 @@ mvn clean compile exec:java
 
 ---
 
-## Azure Managed HSM 權限設定（本地 RBAC）
+## Azure Managed HSM 權限設定（Local RBAC）
 
 Managed HSM 使用**獨立的本地 RBAC 系統**，與 Azure 訂閱層級的 Key Vault 權限完全分離，必須在 HSM 資料平面單獨指派。
 
